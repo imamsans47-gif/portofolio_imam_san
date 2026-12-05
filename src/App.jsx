@@ -1,4 +1,4 @@
-import {useMemo,useState} from "react";
+import React, {useMemo,useState} from "react";
 import {ArrowUpRight,ArrowDownRight,ArrowRight,Code2,Globe2,BriefcaseBusiness,Palette,Sun,Moon,Menu,X,Check,AtSign,Send,Github,Linkedin,ExternalLink,Layers3,Zap} from "lucide-react";
 import {profile} from "./siteConfig";
 
