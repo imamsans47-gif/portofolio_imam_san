@@ -41,3 +41,9 @@ The contact form prepares an email using `mailto:` and opens the visitor's defau
 - Add a PDF CV download after placing the final CV in `public/`.
 - Add real GitHub and live-demo links for each project.
 - Add exact project dates, responsibilities, and measurable outcomes if you can verify them.
+
+
+## Portfolio assets
+- The original CV is available at `public/Imam-Puji-Santoso-CV.pdf` and is linked from the Hero and Contact sections.
+- The employee dashboard card uses a clearly labeled illustrative mockup, not a screenshot of the confidential production application.
+- Public contact links are configured in `src/siteConfig.js`.
