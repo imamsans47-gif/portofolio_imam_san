@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PeoplePulse employee performance dashboard portfolio demonstration." />
+  <title>PeoplePulse — Employee Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="PeoplePulse home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>people<span class="brand-light">pulse</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-item" href="#employees"><span class="nav-icon">♙</span> Employees</a>
+        <a class="nav-item" href="#reports"><span class="nav-icon">▥</span> Reports</a>
+        <a class="nav-item" href="#goals"><span class="nav-icon">◎</span> Goals &amp; reviews</a>
+      </nav>
+      <div class="workspace-label second-label">MANAGEMENT</div>
+      <nav class="nav-list">
+        <a class="nav-item" href="#teams"><span class="nav-icon">♧</span> Teams</a>
+        <a class="nav-item" href="#settings"><span class="nav-icon">⚙</span> Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Need a hand?</strong>
+          <p>Explore the demo dashboard and its interactive features.</p>
+          <a href="#about">About this demo <span>↗</span></a>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar avatar-purple">IP</div>
+          <div><strong>Imam Puji Santoso</strong><small>Portfolio preview</small></div>
+          <span class="more">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions">
+          <span class="demo-pill"><i></i> DEMO ENVIRONMENT</span>
+          <button class="icon-button" aria-label="Notifications" title="Notifications">♧<b></b></button>
+          <div class="top-avatar">IP</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow">MONDAY, DECEMBER 08, 2025</div>
+          <h1>Good morning, Imam <span>✦</span></h1>
+          <p>Here’s what’s happening across your organization today.</p>
+        </div>
+        <div class="heading-actions">
+          <label class="select-wrap"><span class="sr-only">Reporting period</span>
+            <select id="periodSelect"><option value="month">This month</option><option value="quarter">This quarter</option><option value="year">This year</option></select>
+          </label>
+          <button class="primary-button" id="exportButton"><span>↓</span> Export report</button>
+        </div>
+      </section>
+
+      <section class="kpi-grid" aria-label="Performance overview">
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Total employees</span><span class="kpi-icon purple">♙</span></div>
+          <div class="kpi-value" id="employeeCount">30</div>
+          <div class="kpi-foot"><span class="trend positive">↗ 8.2%</span><span>vs. last month</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Average performance</span><span class="kpi-icon blue">◎</span></div>
+          <div class="kpi-value"><span id="avgScore">87.4</span><small>/ 100</small></div>
+          <div class="kpi-foot"><span class="trend positive">↗ 3.1%</span><span>vs. last month</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Goals completed</span><span class="kpi-icon green">✓</span></div>
+          <div class="kpi-value"><span id="goalRate">78</span><small>%</small></div>
+          <div class="kpi-foot"><span class="trend positive">↗ 5.4%</span><span>vs. last month</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span>Needs attention</span><span class="kpi-icon orange">⌁</span></div>
+          <div class="kpi-value" id="attentionCount">3</div>
+          <div class="kpi-foot"><span class="trend neutral">→ No change</span><span>from last month</span></div>
+        </article>
+      </section>
+
+      <section class="analytics-grid" id="reports">
+        <article class="panel performance-panel">
+          <div class="panel-heading">
+            <div><h2>Performance overview</h2><p>Team performance score over time</p></div>
+            <div class="legend"><span><i class="legend-dot violet"></i> Performance</span><span><i class="legend-dot gray"></i> Target</span></div>
+          </div>
+          <div class="chart-summary"><strong id="chartScore">87.4</strong><span>Average score <em class="positive">+3.1%</em></span></div>
+          <div class="chart-wrap"><canvas id="performanceChart" aria-label="Performance score chart" role="img"></canvas></div>
+          <div class="chart-labels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+        </article>
+
+        <article class="panel distribution-panel">
+          <div class="panel-heading">
+            <div><h2>Performance distribution</h2><p>Employee score categories</p></div>
+            <button class="more-button" aria-label="More options">···</button>
+          </div>
+          <div class="donut-area">
+            <div class="donut" id="donutChart"><div class="donut-center"><strong>30</strong><span>Employees</span></div></div>
+          </div>
+          <div class="distribution-legend">
+            <div><i class="legend-dot violet"></i><span>Excellent <small>90–100</small></span><strong>12</strong></div>
+            <div><i class="legend-dot blue"></i><span>Good <small>80–89</small></span><strong>11</strong></div>
+            <div><i class="legend-dot amber"></i><span>Average <small>70–79</small></span><strong>5</strong></div>
+            <div><i class="legend-dot rose"></i><span>Needs support <small>Below 70</small></span><strong>2</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel employees-panel" id="employees">
+          <div class="panel-heading employee-heading">
+            <div><h2>Employee performance</h2><p>Review individual and team progress</p></div>
+            <div class="table-actions">
+              <div class="search-box"><span>⌕</span><input type="search" id="employeeSearch" placeholder="Search employee..." aria-label="Search employees"></div>
+              <select id="departmentFilter" aria-label="Filter by department"><option value="all">All departments</option><option>Engineering</option><option>Design</option><option>Marketing</option><option>Operations</option><option>Finance</option></select>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>PERFORMANCE</th><th>GOALS</th><th>STATUS</th></tr></thead>
+              <tbody id="employeeRows"></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="resultCount">Showing 6 of 30 employees</span><button id="showAllButton">View all employees <span>→</span></button></div>
+        </article>
+
+        <article class="panel activity-panel" id="goals">
+          <div class="panel-heading"><div><h2>Recent activity</h2><p>Latest team updates</p></div><button class="more-button" aria-label="More options">···</button></div>
+          <div class="activity-list">
+            <div class="activity-item"><div class="activity-avatar lavender">AS</div><div><p><strong>Andi Saputra</strong> completed a quarterly goal</p><small>Product delivery · 24 min ago</small></div></div>
+            <div class="activity-item"><div class="activity-avatar peach">NR</div><div><p><strong>Nadia Rahma</strong> submitted a self-review</p><small>Design team · 1 hour ago</small></div></div>
+            <div class="activity-item"><div class="activity-avatar mint">BP</div><div><p><strong>Budi Pratama</strong> received manager feedback</p><small>Engineering · 3 hours ago</small></div></div>
+            <div class="activity-item"><div class="activity-avatar sky">DL</div><div><p><strong>Dina Lestari</strong> updated project milestones</p><small>Marketing · Yesterday</small></div></div>
+          </div>
+          <a class="activity-link" href="#about">View activity log <span>→</span></a>
+        </article>
+      </section>
+
+      <section class="about-demo" id="about">
+        <div><span class="demo-label">PORTFOLIO PROJECT</span><h2>Designed to make performance visible.</h2><p>PeoplePulse is an interactive front-end demonstration of an employee performance monitoring dashboard. It uses fictional sample records and does not connect to a live HR system.</p></div>
+        <div class="about-tags"><span>Responsive UI</span><span>Data visualization</span><span>Employee analytics</span><span>CSV export</span></div>
+      </section>
+      <footer><span>© 2025 PeoplePulse · Portfolio demonstration by Imam Puji Santoso</span><span>Sample data · Not for operational use</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -12,11 +12,44 @@ const jobs=[
  {company:"Jogja Fintech",role:"Software Engineer",date:"2022 — 2025",points:["Developed a web-based employee performance monitoring dashboard.","Built a centralized interface to make performance information easier to review.","Delivered an internal dashboard used by 30 company employees."],tags:["Software Engineering","Web Application","Dashboard"]},
  {company:"AIDA Digital & Travel",role:"Digital Designer & Web Developer",date:"2020 — 2022",points:["Created digital campaign designs for company marketing activities.","Worked on corporate website development and optimization.","Combined visual design and web implementation to support the company's digital presence."],tags:["Web Development","UI Design","Digital Campaign"]}
 ];
-const projects=[
- {id:1,title:"Employee Performance Dashboard",kind:"Professional Work",period:"2022 — 2025",type:"Internal business application",desc:"A web-based dashboard built to help monitor employee performance and make operational information easier to review.",work:"Software engineering · Dashboard development · Data management",stack:["PHP","JavaScript","MySQL"],result:"Used by 30 employees across the company."},
- {id:2,title:"Corporate Website Optimization",kind:"Professional Work",period:"2020 — 2022",type:"Corporate web presence",desc:"Corporate website development and optimization, supporting a clearer digital presence and company information experience.",work:"Web development · Website optimization · UI implementation",stack:["HTML","CSS","JavaScript","PHP"],result:"Contributed to company website and digital campaign work."},
+const projects = [
+  {
+    id: 1,
+    title: "Employee Performance Dashboard",
+    kind: "Professional Work",
+    period: "2022 — 2025",
+    type: "Internal business application",
+    desc: "A web-based dashboard built to help monitor employee performance and make operational information easier to review.",
+    work: "Software engineering · Dashboard development · Data management",
+    stack: ["PHP", "JavaScript", "MySQL"],
+    result: "Used by 30 employees across the company."
+  },
+  {
+    id: 2,
+    title: "Corporate Website Optimization",
+    kind: "Professional Work",
+    period: "2020 — 2022",
+    type: "Corporate web presence",
+    desc: "Corporate website development and optimization, supporting a clearer digital presence and company information experience.",
+    work: "Web development · Website optimization · UI implementation",
+    stack: ["HTML", "CSS", "JavaScript", "PHP"],
+    result: "Contributed to company website and digital campaign work."
+  },
+  {
+    id: 3,
+    title: "PeoplePulse — Employee Performance Dashboard",
+    kind: "Portfolio Demo",
+    period: "2026",
+    type: "Interactive dashboard demonstration",
+    desc: "A responsive employee analytics dashboard concept featuring performance indicators, employee records, department filtering, data visualization, and CSV export.",
+    work: "Independent project · UI development · Data visualization · Front-end interactions",
+    stack: ["HTML5", "CSS3", "JavaScript", "Canvas API"],
+    result: "Interactive portfolio demonstration using fictional sample data.",
+    demoUrl: "/peoplepulse/index.html"
+  }
 ];
-const filters=["All","Professional Work"];
+
+const filters = ["All", "Professional Work", "Portfolio Demo"];
 function Heading({eyebrow,title,desc}){return <div className="heading"><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{desc&&<p>{desc}</p>}</div>}
 export default function App(){
  const[dark,setDark]=useState(true),[menu,setMenu]=useState(false),[filter,setFilter]=useState("All"),[copied,setCopied]=useState(false),[form,setForm]=useState({name:"",email:"",message:""});
@@ -36,7 +69,23 @@ export default function App(){
 
  <section className="wrap section" id="skills"><Heading eyebrow="03 / TOOLKIT" title={<>Technologies I <span>work with.</span></>} desc="A practical toolkit across development, data, and design."/><div className="skills">{skills.map((s,i)=><article className="skill" key={s.group}><div><small>0{i+1}</small><h3>{s.group}</h3></div><div className="skill-tags">{s.items.map(t=><span key={t}>{t}</span>)}</div></article>)}</div><p className="note"><Zap size={14}/> Technologies listed reflect tools and technologies from my professional background.</p></section>
 
- <section className="wrap section" id="projects"><div className="project-heading"><Heading eyebrow="04 / SELECTED WORK" title={<>Work that <span>speaks.</span></>} desc="Selected professional contributions from web development and software engineering."/></div><div className="filters">{filters.map(f=><button className={filter===f?"selected":""} key={f} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="projects">{shown.map(p=><article className="project" key={p.id}><div className={`art art${p.id}`}><span>PROJECT / 0{p.id}</span><label>{p.kind}</label>{p.id===1?<div className="dashboard-preview"><div className="dash-top"><b>Performance overview</b><i>● LIVE</i></div><div className="dash-stats"><span><small>EMPLOYEES</small><b>30</b></span><span><small>REPORTS</small><b>—</b></span><span><small>OVERVIEW</small><b>TEAM</b></span></div><div className="dash-bottom"><div className="dash-chart"><i/><i/><i/><i/><i/><i/><i/></div><div className="dash-list"><b/><b/><b/></div></div></div>:<div><Globe2 size={48}/></div>}</div><div className="project-content"><div className="project-meta"><span>{p.type}</span><span>{p.period}</span></div><h3>{p.title}</h3><p>{p.desc}</p><div className="contribution"><small>MY CONTRIBUTION</small>{p.work}</div><div className="tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div><div className="outcome"><ArrowUpRight size={14}/>{p.result}</div></div></article>)}</div><p className="disclaimer">Professional work is described at a high level to respect workplace confidentiality. The dashboard graphic is an illustrative portfolio mockup, not a screenshot of the original production application.</p></section>
+ <section className="wrap section" id="projects"><div className="project-heading"><Heading eyebrow="04 / SELECTED WORK" title={<>Work that <span>speaks.</span></>} desc="Selected professional contributions from web development and software engineering."/></div><div className="filters">{filters.map(f=><button className={filter===f?"selected":""} key={f} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="projects">{shown.map(p=><article className="project" key={p.id}><div className={`art art${p.id}`}><span>PROJECT / 0{p.id}</span><label>{p.kind}</label>{(p.id===1 || p.id===3)?<div className="dashboard-preview"><div className="dash-top"><b>Performance overview</b><i>● LIVE</i></div><div className="dash-stats"><span><small>EMPLOYEES</small><b>30</b></span><span><small>REPORTS</small><b>—</b></span><span><small>OVERVIEW</small><b>TEAM</b></span></div><div className="dash-bottom"><div className="dash-chart"><i/><i/><i/><i/><i/><i/><i/></div><div className="dash-list"><b/><b/><b/></div></div></div>:<div><Globe2 size={48}/></div>}</div><div className="project-content"><div className="project-meta"><span>{p.type}</span><span>{p.period}</span></div><h3>{p.title}</h3><p>{p.desc}</p><div className="contribution"><small>MY CONTRIBUTION</small>{p.work}</div><div className="tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div>
+ <div className="outcome">
+  <ArrowUpRight size={14}/>
+  {p.result}
+</div>
+
+{p.demoUrl && (
+  <a
+    className="project-link"
+    href={p.demoUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Explore Live Dashboard
+    <ExternalLink size={14}/>
+  </a>
+)}</div></article>)}</div><p className="disclaimer">Professional work is described at a high level to respect workplace confidentiality. The dashboard graphic is an illustrative portfolio mockup, not a screenshot of the original production application.</p></section>
 
  <section className="wrap section" id="education"><Heading eyebrow="05 / EDUCATION" title={<>Learning is a <span>foundation.</span></>}/><div className="education"><div className="edu-icon"><BriefcaseBusiness/></div><div><small>BACHELOR'S DEGREE · 2020</small><h3>Bachelor of Informatics</h3><p>Universitas Jenderal Achmad Yani Yogyakarta</p></div><time>2020</time></div></section>
 
